@@ -18,3 +18,7 @@ V13: supplied logo crops, Chinese alternate name, header/drawer/footer/favicon, 
 
 ## V16
 Set whatsapp in js/config.js to the international number (digits only). Until configured the floating link goes to the enquiry section. Canonicals and sitemap target the current GitHub Pages URL; update on domain migration. Submit sitemap in Google Search Console. robots.txt is effective only at the origin root, not a GitHub project subpath; deploy at /robots.txt on the eventual custom domain. Wildcard permits crawlers including AI crawlers subject to their own policies; indexing is not guaranteed. Translations remain client-side, not separately indexed locale URLs. New video supplied by user, audio removed.
+
+
+## Official domain (V17)
+Deploy at https://harryntc.com/ (domain root). Canonical URLs, social metadata, structured data and sitemap use this domain. Submit https://harryntc.com/sitemap.xml in Search Console. If using GitHub Pages, configure the custom domain in repository settings and DNS separately.

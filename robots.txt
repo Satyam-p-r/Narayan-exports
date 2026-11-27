@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://satyam-p-r.github.io/Narayan-exports/sitemap.xml
+Sitemap: https://harryntc.com/sitemap.xml
