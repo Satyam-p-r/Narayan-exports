@@ -15,3 +15,6 @@ V11: normal vertical scrolling drives a measured serpentine SVG route, progressi
 V12: Mobile-only horizontal scroll journey, larger container, unframed text below the route. Desktop and reduced-motion layouts retained.
 
 V13: supplied logo crops, Chinese alternate name, header/drawer/footer/favicon, Toys category in all locales. Original logo spelling used in visible wordmark; previous English SEO name retained pending confirmation. Translation fetch revalidates cache. Based on V12 archive, not live repository.
+
+## V16
+Set whatsapp in js/config.js to the international number (digits only). Until configured the floating link goes to the enquiry section. Canonicals and sitemap target the current GitHub Pages URL; update on domain migration. Submit sitemap in Google Search Console. robots.txt is effective only at the origin root, not a GitHub project subpath; deploy at /robots.txt on the eventual custom domain. Wildcard permits crawlers including AI crawlers subject to their own policies; indexing is not guaranteed. Translations remain client-side, not separately indexed locale URLs. New video supplied by user, audio removed.
