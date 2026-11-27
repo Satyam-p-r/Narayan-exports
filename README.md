@@ -1,4 +1,4 @@
-# Harry Narayan Trading Company Ltd. — V3.1
+# Harinarayan Trading Co. Ltd. — V3.1
 Run `python3 -m http.server 8000` from this directory and open http://localhost:8000. Deploy this directory as a static site. Set the WhatsApp number in js/config.js. The hero uses a bundled animated SVG ship illustration, not real footage; optional licensed footage can be saved as assets/ship.mp4. External media could not be downloaded in this environment. The interactive container is CSS 3D, not a photorealistic model. Phone tilt requires supported hardware, permission and HTTPS (localhost for local testing); pointer interaction is the fallback. English translations are in locales/en.json; future languages need complete dictionaries and localized SEO pages. Set actual domain and sitemap before launch. No ranking guarantees.
 
 GitHub Pages: upload the contents of this ZIP to the repository root, not a containing folder. Relative paths support repository subpaths and custom domains. Optional ship.mp4 is not included.
