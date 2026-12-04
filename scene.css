@@ -37,3 +37,6 @@ html:has(.story){scroll-behavior:auto;scroll-snap-type:none}
 .story-stage{touch-action:pan-y pinch-zoom}
 .story{height:calc(4 * (100svh - var(--nav-height)))}
 @media(prefers-reduced-motion:reduce){.story{height:calc(100svh - var(--nav-height))}}
+
+/* V20: temporary, character-anchored speech bubbles */
+.story-stage .dialogue{left:0;top:0;bottom:auto;transform:none;width:max-content;max-width:min(270px,48vw);box-sizing:border-box;background:#fff;color:#10283b;border:1px solid #d8e1e5;border-radius:16px;padding:10px 14px;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s;z-index:3;box-shadow:0 5px 18px #10283b26;pointer-events:none}.story-stage .dialogue.speaking{opacity:1;visibility:visible}.story-stage .dialogue small{display:none}.story-stage .dialogue p{font-size:clamp(13px,1.25vw,17px);line-height:1.4;margin:0;color:#10283b}.story-stage .dialogue:after{content:'';position:absolute;left:var(--tail-x,50%);bottom:-7px;width:12px;height:12px;background:white;border-right:1px solid #d8e1e5;border-bottom:1px solid #d8e1e5;transform:translateX(-50%) rotate(45deg)}.story-stage .dialogue.below:after{bottom:auto;top:-7px;transform:translateX(-50%) rotate(225deg)}@media(max-width:760px){.story-stage .dialogue{max-width:min(220px,65vw);padding:8px 11px}.story-stage .dialogue p{font-size:13px}}
