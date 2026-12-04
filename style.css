@@ -21,3 +21,5 @@ header .menu{color:#10283b}
  header nav.open{display:flex}
 }
 @media(max-width:370px){header{gap:5px;padding-inline:8px}header .language select{max-width:76px}header .menu{flex-basis:40px;width:40px}}
+
+:root{--nav-height:80px}header{height:var(--nav-height);background:#10283b;color:#fff;border-bottom:1px solid #ffffff20}header .brand{color:#fff}header .language select{background:#19394e;color:#fff;border-color:#61798a}header .menu{background:#19394e;color:#fff;border-color:#61798a}header nav a:not(.cta):hover{color:#ffad78}@media(max-width:1100px){header nav{background:#10283b;color:#fff;box-shadow:0 12px 24px #0003}}@media(max-width:760px){:root{--nav-height:66px}}
