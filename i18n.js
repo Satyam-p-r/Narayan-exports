@@ -1,1 +1,0 @@
-window.tr = s => (window.TRANSLATIONS || {})[s] || s;
