@@ -35,3 +35,16 @@ The original container-to-ship video plays automatically when the ocean stage pi
 
 ## V24
 Final road milestone reaches its reading position before the truck centres. Ocean reading phase extended; final benefit and CTA use measured travel. Aircraft exit now coincides with end of pinned scene. Mobile founder top padding reduced. Browser visual testing pending.
+
+V26: mobile dynamic viewport stages, single founder section, header language selector (EN/RU/ES/AR), local translation catalog. Founder portrait placeholder removed until photo supplied. Browser/device QA and translation review pending.
+
+V27: Mobile aircraft tail-linked translated founder preview and automatic handoff to real founder section. Desktop and reduced motion unchanged.
+
+V28: mobile cargo stage has its own light background, with dark road backing retained; cargo text above artwork and viewport sizing retained. Browser visual verification pending.
+
+V29: Mobile cargo background remains cream until truck rotation; full-stage dark layer fades in with rotation, with stable SVG positioning. Desktop unchanged.
+
+## V30 regression fix
+Compared V25–V29 CSS and journey code. V25 uses a ground plane positioned by SVG coordinates; V26 added a dark outer backing; V28 introduced stage phase overrides; V29 replaced the ground with a full-stage rotation fade. V30 removes V28/V29 overrides and restores the coordinate-driven physical ground, keeps it opaque beneath the machinery, and uses the existing overhead road opacity for the transition. The mobile stage has its own cream background and dark outer backing; dynamic viewport sizing remains. Desktop and JavaScript choreography are unchanged. Translation files unchanged.
+
+Validation: JavaScript syntax checked. Chromium visual testing attempted but navigation blocked by administrator policy; inline fallback timed out. Requested width, reverse scroll, resize and language interaction checks remain unverified. Test on actual Android Chrome before deployment.

@@ -62,3 +62,28 @@ body{font-family:Inter,Arial,sans-serif}.hero h1,.intro h2,.cargo-title h2,.serv
 @media(max-width:700px) and (prefers-reduced-motion:no-preference){
 .mobile-track{padding-bottom:25svh}.sea-scroll{height:380svh}.sea-benefits{gap:16px;padding-bottom:22svh}.sea-benefits article{min-height:105px}.sea-copy{bottom:6%}.sea-stage{background:#151618}.sea-stage .sky-exit{display:none}.founder-preview{display:grid;position:absolute;inset:0;z-index:6;background:#f1f0ed;color:#171717;padding:24px 6vw;align-content:start;gap:24px;transform:translateY(calc((1 - var(--founder-reveal,0))*100%));pointer-events:none;overflow:hidden}.founder-preview h2{font-family:'Chakra Petch',Arial,sans-serif;font-size:36px;line-height:.98;text-transform:uppercase;margin:0}.founder-preview .ten{font-size:80px;font-weight:900}.founder-preview .portrait{display:none}.founder-preview p{font-size:16px}.founder-preview .eyebrow{font-size:11px}.founder.pad{padding-top:24px}
 }
+/* V26: viewport-safe sticky stages and one real founder section */
+#language{appearance:auto;background:#151618;color:#fff;border:1px solid #ffffff65;border-radius:24px;padding:8px 7px;font-size:12px;max-width:92px;direction:ltr}header{mix-blend-mode:normal;background:#101216ed;color:white}.founder.pad{display:block;min-height:0;height:auto;padding:clamp(76px,10vw,120px) 6vw 36px}.founder>div{max-width:850px}.founder h2{overflow-wrap:break-word}.founder .ten{margin-top:12px}.founder-preview{display:none!important}html[dir=rtl] .hero-copy,html[dir=rtl] .mobile-track,html[dir=rtl] .sea-copy,html[dir=rtl] .road-details{direction:rtl;text-align:right}html[dir=rtl] .continuous-stage,html[dir=rtl] .sea-stage,html[dir=rtl] header{direction:ltr}html[dir=rtl] .mobile-track,html[dir=rtl] .sea-copy{direction:rtl}html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{font-family:Arial,sans-serif;letter-spacing:0;line-height:1.2}html[dir=rtl] .eyebrow{letter-spacing:0}html[lang=ru] h1,html[lang=ru] h2,html[lang=ru] h3{font-family:Arial,sans-serif;overflow-wrap:anywhere}
+@media(max-width:700px){header{gap:6px;padding:10px 3vw}.brand{gap:6px;font-size:27px;flex-shrink:1}.brand small{font-size:8px;letter-spacing:.5px}.navright{gap:6px;flex-shrink:0}#language{font-size:11px;padding:7px 4px;max-width:70px}.sea-scroll{background:#151618}.founder.pad{padding:76px 6vw 28px;min-height:0}.founder h2{font-size:clamp(26px,7vw,36px)}.mobile-track{padding-bottom:12svh}.sea-stage .sky-exit{display:block;background:#f1f0ed;transform:translateY(calc((1 - var(--mobile-white,0))*100%));opacity:1}.sequence-label{bottom:12px}.hero h1{overflow-wrap:anywhere}}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){.continuous-stage,.sea-stage{height:100dvh;min-height:100dvh}.continuous{height:650svh}.sea-scroll{height:380svh}}
+@media(prefers-reduced-motion:reduce){.sea-stage .sky-exit{display:none}}
+
+/* V27: aircraft tail pulls the translated founder panel into view. */
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+.sea-stage .sky-exit{display:none}.sea-stage .founder-preview.pad.founder{display:block!important;position:absolute;inset:0;z-index:6;transform:translateY(var(--founder-y,100%));background:#f1f0ed;color:#171717;padding:76px 6vw 28px;min-height:0;height:100%;overflow:hidden;pointer-events:none}.founder-preview h2{font-size:clamp(26px,7vw,36px);margin:inherit}.founder-preview .ten{font-size:80px}.founder-preview p{font-size:16px}.founder-preview .eyebrow{font-size:inherit}html[dir=rtl] .founder-preview{direction:rtl;text-align:right}.sea-stage .flight{z-index:7}
+}
+
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){.sea-stage .founder-preview h2{margin:0;line-height:.98}.sea-stage .founder-preview .eyebrow{font-size:inherit}}
+
+
+/* V30: independent ground and road layers; mobile only. */
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+.continuous-stage{background:#f1f0ed;isolation:isolate}
+.continuous-stage .black-ground{inset:var(--ground) 0 0;opacity:1;z-index:0;pointer-events:none}
+.continuous-stage #land-scene{top:36%;height:auto;aspect-ratio:12/7;z-index:2}
+.continuous-stage .overhead{background:#151618;z-index:4}
+.continuous-stage .cargo-title{color:#151618;z-index:3;max-width:90%;top:max(76px,10%)}
+.continuous-stage .cargo-title .loading-progress{color:#444}
+.continuous-stage .sequence-label{z-index:5;color:var(--sequence-color,#666)}
+.continuous{background:#151618}
+}
