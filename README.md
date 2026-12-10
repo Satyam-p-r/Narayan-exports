@@ -24,3 +24,14 @@ Full original 4.032-second ship loop replaces trimmed clip. Original reveal vide
 Original ship reveal now continues to 2.92 seconds before the full forward loop. The incoming loop starts slightly enlarged and eases to its native framing. Clouds remain omitted.
 
 V19: overhead tractor rendered from supplied GLB, three-lane road, mobile centering, scroll-linked suspension and cargo sway.
+
+## V20
+Mobile-specific 700svh land journey and 400svh ocean journey (previously 1550 + 850). Mobile services and milestones share a dark vertical track; desktop timeline retained. Google Fonts Chakra Petch and Inter use network access with local system fallbacks. Existing ocean videos retained. WhatsApp number remains unconfigured. Visual device testing required.
+
+V22: shortened cargo timeline; local inline business icons; active reading emphasis and cargo progress.
+
+## V23 — automatic ship reveal
+The original container-to-ship video plays automatically when the ocean stage pins, stopping at 2.92 seconds before the cloud footage. The full tracking loop then plays while the benefits appear. No wheel or touch interception; scrolling ahead skips the reveal. Returning above the ocean resets it. A timeout handles stalled media. Crane and aircraft remain as in V22; this release changes only the ship handoff. Test on mobile Safari and Chrome, including autoplay and fast swipes.
+
+## V24
+Final road milestone reaches its reading position before the truck centres. Ocean reading phase extended; final benefit and CTA use measured travel. Aircraft exit now coincides with end of pinned scene. Mobile founder top padding reduced. Browser visual testing pending.
