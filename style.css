@@ -87,3 +87,7 @@ body{font-family:Inter,Arial,sans-serif}.hero h1,.intro h2,.cargo-title h2,.serv
 .continuous-stage .sequence-label{z-index:5;color:var(--sequence-color,#666)}
 .continuous{background:#151618}
 }
+
+/* V31: final milestone runway and actionable service cards */
+.service-link-card{position:relative;cursor:pointer}.service-link-card a{display:inline-block;padding:10px 14px;border:1px solid #ffc17a;border-radius:5px;text-decoration:none!important}.service-link-card a::after{content:"";position:absolute;inset:0}.service-link-card:focus-within{outline:2px solid #ffc17a;outline-offset:-2px}.service-link-card a:hover{background:#ffc17a;color:#151618}
+@media(max-width:700px){.mobile-track{padding-bottom:24px}.mobile-track article:last-child{padding-bottom:24px}}

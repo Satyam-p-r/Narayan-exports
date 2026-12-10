@@ -48,3 +48,8 @@ V29: Mobile cargo background remains cream until truck rotation; full-stage dark
 Compared V25–V29 CSS and journey code. V25 uses a ground plane positioned by SVG coordinates; V26 added a dark outer backing; V28 introduced stage phase overrides; V29 replaced the ground with a full-stage rotation fade. V30 removes V28/V29 overrides and restores the coordinate-driven physical ground, keeps it opaque beneath the machinery, and uses the existing overhead road opacity for the transition. The mobile stage has its own cream background and dark outer backing; dynamic viewport sizing remains. Desktop and JavaScript choreography are unchanged. Translation files unchanged.
 
 Validation: JavaScript syntax checked. Chromium visual testing attempted but navigation blocked by administrator policy; inline fallback timed out. Requested width, reverse scroll, resize and language interaction checks remain unverified. Test on actual Android Chrome before deployment.
+
+V31: mobile reading progress ends at raw .91, centering begins .94; final padding 24px. Three localized service pages with preselected enquiry forms. WhatsApp number remains unconfigured. Visual testing not performed.
+
+## V32
+Contextual enquiry panels for road milestones and ocean benefits, clickable service cards, floating quote action, translated panel labels and about page. Mobile journey length derives from measured content height. Existing machinery geometry unchanged. Set window.HN_WHATSAPP to verified international digits before launch (otherwise WhatsApp recipient selection is required). Browser visual and touch testing not performed; syntax and archive checks only. Globe destinations remain decorative.
