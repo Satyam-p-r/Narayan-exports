@@ -53,3 +53,18 @@ V31: mobile reading progress ends at raw .91, centering begins .94; final paddin
 
 ## V32
 Contextual enquiry panels for road milestones and ocean benefits, clickable service cards, floating quote action, translated panel labels and about page. Mobile journey length derives from measured content height. Existing machinery geometry unchanged. Set window.HN_WHATSAPP to verified international digits before launch (otherwise WhatsApp recipient selection is required). Browser visual and touch testing not performed; syntax and archive checks only. Globe destinations remain decorative.
+
+## V33 production refactor
+Single shared service and milestone nodes relocate between desktop animation slots and mobile grid; founder node relocates during flight. Section numbering 01–08. Loader load event and 2500 ms fallback. Direct WhatsApp recipient 8613246433786; required name/product validation and encoded messages. Raster image dimensions and lazy loading, RTL arrows and LTR coordinates/telephone inputs. Static checks only; real-device scroll, animation, RTL and WhatsApp delivery require verification before handover.
+
+V34: Interactive categories and city enquiries, team portraits, trade strip, FAQ and mobile actions. Trade registration and QC claims require client verification; no absolute QC guarantee asserted. Visual browser tests pending.
+
+## V35
+Crest cropped from supplied screenshot (not original vector); PNG favicon. Removed trade strip. Founder story supplied by client, translated. Ground typography reveal independent of physical ground. Mobile hero gradient. Browser visual testing pending.
+
+V36: oversized horizontal typography, expanded founder story, compact multilingual FAQ assistant. Visual testing pending.
+
+V37: timed two-word reveal, featured founder and team biographies, conversational rule-based assistant with session history and WhatsApp handoff. Browser visual testing pending.
+
+## V39
+Homepage navigation and shipping card links updated; category and company links retained. Existing end-to-end page remains linked because it matches the service. Sitemap lists five requested URLs plus two existing service URLs; lastmod reflects this release. Chat assistant uses a local guided flow, collects product, quantity and destination, and displays a reviewable WhatsApp summary only after affirmative consent. WhatsApp opens a draft; customer sends it. No booking or payment integration. Browser/device and live WhatsApp tests pending.
