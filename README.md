@@ -68,3 +68,9 @@ V37: timed two-word reveal, featured founder and team biographies, conversationa
 
 ## V39
 Homepage navigation and shipping card links updated; category and company links retained. Existing end-to-end page remains linked because it matches the service. Sitemap lists five requested URLs plus two existing service URLs; lastmod reflects this release. Chat assistant uses a local guided flow, collects product, quantity and destination, and displays a reviewable WhatsApp summary only after affirmative consent. WhatsApp opens a draft; customer sends it. No booking or payment integration. Browser/device and live WhatsApp tests pending.
+
+## V44
+Mobile flight triggers once on crossing the final ship-card boundary, runs for 4.4 seconds, and temporarily suppresses repeated gestures. Escape skips; reduced motion and desktop remain unchanged. Browser/device testing pending.
+
+## V47
+Mobile automatic flight shortened to 2.5 seconds (900 ms entry, 500 ms hold, 800 ms exit, 300 ms fade). Persistent page scroll-position rail and localized final ship continuation cue added on homepage. No change to flight trigger or other pages. Browser/device testing pending.

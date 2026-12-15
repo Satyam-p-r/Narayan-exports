@@ -27,7 +27,9 @@ let transferStart=null, videoStart=null, transferDone=false, loopStart=null;
 const revealEnd=2.92;
 function ocean(){
  const stage=$('.sea-stage'), bounds=stage.getBoundingClientRect();if(bounds.bottom<=0||bounds.top>=innerHeight){restoreFounder();loopVideo.pause();ov.pause();if(bounds.top>=innerHeight){transferStart=null;videoStart=null;transferDone=false;loopStart=null;}document.body.classList.remove('mobile-flight');return;}
- const raw=pin($('.sea-scroll')),w=stage.clientWidth,h=stage.clientHeight;
+ const actualRaw=pin($('.sea-scroll')),w=stage.clientWidth,h=stage.clientHeight;
+ // Preserve the ship's original scroll distance; reserve extra travel for the mobile flight.
+ const raw=w<=700&&!reduced?(actualRaw<.98?actualRaw/.98*.82:.82+(actualRaw-.98)/.02*.18):actualRaw;
  const now=performance.now(), sectionTop=$('.sea-scroll').getBoundingClientRect().top;
  if(sectionTop>2){if(ov.readyState>=2&&!ov.seeking&&ov.currentTime>.05)ov.currentTime=0;transferStart=null;videoStart=null;transferDone=false;loopStart=null;ov.pause();}
  if(sectionTop<=2&&transferStart===null)transferStart=now;
@@ -62,12 +64,50 @@ function ocean(){
  ov.style.transform="none";
  loopVideo.style.transform=`scale(${mix(1.25,1,seg(p,.44,.50))})`;
  loopVideo.style.opacity=hold&&loopVideo.readyState>=2?blend:0;
- stage.style.setProperty('--transfer',reduced?1:reveal);stage.style.setProperty('--benefits',reduced?1:reading);stage.style.setProperty('--sky',cloud);stage.style.setProperty('--exit',exit);stage.style.setProperty('--cloud',cloud);const passage=mobile?Math.max(flightTime,seg(raw,.96,1)):seg(p,.66,1);stage.style.setProperty('--mobile-white',seg(raw,.97,1));stage.style.setProperty('--founder-reveal',seg(passage,.30,1));document.body.classList.toggle('mobile-flight',mobile&&!reduced&&p>.66&&p<1&&nav.hidden);
+ stage.style.setProperty('--transfer',reduced?1:reveal);stage.style.setProperty('--benefits',reduced?1:reading);stage.style.setProperty('--sky',cloud);stage.style.setProperty('--exit',exit);stage.style.setProperty('--cloud',cloud);const passage=mobile?seg(raw,.82,1):seg(p,.66,1);stage.style.setProperty('--mobile-white',seg(raw,.97,1));stage.style.setProperty('--founder-reveal',seg(passage,.30,1));document.body.classList.toggle('mobile-flight',false);
  $('.sea-copy').inert=!reduced&&reading<.8;
- const plane=$('.flight img'),pw=Math.max(w*1.25,h*.85*plane.naturalWidth/Math.max(1,plane.naturalHeight));plane.style.width=pw+'px';if(w<=700){const size=Math.min(w*1.35,h*.80);plane.style.width=size+'px';plane.style.left='50%';plane.style.top=mix(h+size*.65,-size*.65,passage)+'px';plane.style.transform='translate(-50%,-50%) rotate(90deg)';const tail=mix(h+size*.65,-size*.65,passage)+size*.5;stage.style.setProperty('--founder-y',Math.max(0,Math.min(h,tail-12))+'px');if(!reduced&&raw>=.82&&raw<1&&!founderHandoff){if(founderNode.parentElement!==stage){stage.append(founderNode);founderNode.classList.add('founder-preview');founderNode.inert=true;}}else restoreFounder();if(!reduced&&flightTime>=1&&!founderHandoff&&raw>=.82&&raw<1&&nav.hidden){founderHandoff=true;restoreFounder();const target=founderAnchor.getBoundingClientRect().top+window.scrollY;window.scrollTo({top:target,behavior:'instant'});}}else{restoreFounder();plane.style.left=mix(w+pw/2,-pw/2,fly)+'px';plane.style.top='50%';plane.style.transform='translate(-50%,-50%)';}if(w<=700){const track=$('.sea-benefits'),copy=$('.sea-copy'),last=track.lastElementChild;const travel=Math.max(0,track.offsetTop+last.offsetTop+last.offsetHeight-copy.clientHeight+Math.min(h*.22,160));track.style.transform=`translateY(${-clamp((p-.44)/.115)*travel}px)`;}else $('.sea-benefits').style.transform='none';
+ const plane=$('.flight img'),pw=Math.max(w*1.25,h*.85*plane.naturalWidth/Math.max(1,plane.naturalHeight));plane.style.width=pw+'px';if(w<=700){const size=Math.min(w*1.35,h*.80);plane.style.width=size+'px';plane.style.left='50%';plane.style.top=mix(h+size*.65,-size*.65,passage)+'px';plane.style.transform='translate(-50%,-50%) rotate(90deg)';const tail=mix(h+size*.65,-size*.65,passage)+size*.5;stage.style.setProperty('--founder-y',Math.max(0,Math.min(h,tail-12))+'px');restoreFounder();}else{restoreFounder();plane.style.left=mix(w+pw/2,-pw/2,fly)+'px';plane.style.top='50%';plane.style.transform='translate(-50%,-50%)';}if(w<=700){const track=$('.sea-benefits'),copy=$('.sea-copy'),last=track.lastElementChild;const travel=Math.max(0,track.offsetTop+last.offsetTop+last.offsetHeight-copy.clientHeight+Math.min(h*.22,160));track.style.transform=`translateY(${-clamp((p-.44)/.115)*travel}px)`;}else $('.sea-benefits').style.transform='none';
  if(reduced){cargo.style.opacity=0;bridge.style.opacity=0;}
 }
-function frame(){if($('#home').getBoundingClientRect().bottom>0)globe();$('.atmosphere').style.setProperty('--ink',pin($('.atmosphere')));journey();ocean();requestAnimationFrame(frame)}requestAnimationFrame(frame);
+// V46: independent flight overlay; no moving content or animated document scrolling.
+let autoFlight=null, flightPlayed=false, previousY=window.scrollY;
+const flightSection=$('.sea-scroll');
+const flightOverlay=document.createElement('div');
+flightOverlay.className='v46-flight-overlay';flightOverlay.setAttribute('aria-hidden','true');
+const flightImage=document.createElement('img');flightImage.src='assets/plane.webp';flightImage.alt='';flightOverlay.append(flightImage);document.body.append(flightOverlay);
+function flightBounds(){const r=flightSection.getBoundingClientRect();const start=r.top+window.scrollY;const travel=Math.max(1,r.height-$('.sea-stage').clientHeight);return {trigger:start+travel*.98,end:start+travel};}
+function flightScroll(y){window.scrollTo({top:y,behavior:'instant'});}
+function finishAutoFlight(){if(!autoFlight)return;autoFlight=null;flightOverlay.classList.remove('active');document.documentElement.classList.remove('auto-flight-lock');previousY=window.scrollY;}
+function autoFlightFrame(){
+ if(reduced||innerWidth>700){finishAutoFlight();previousY=window.scrollY;return;}
+ const b=flightBounds(),y=window.scrollY;
+ if(!autoFlight&&y<b.trigger-160)flightPlayed=false;
+ if(!autoFlight&&!flightPlayed&&nav.hidden&&previousY<b.trigger&&y>=b.trigger&&y>previousY){
+  flightPlayed=true;autoFlight={start:performance.now(),landed:false};flightOverlay.style.opacity='1';flightImage.style.top='150%';flightOverlay.classList.add('active');document.documentElement.classList.add('auto-flight-lock');
+  // One hidden jump to the actual founder; the overlay covers the old scene.
+  flightScroll(founderNode.getBoundingClientRect().top+window.scrollY);
+ }
+ if(autoFlight){
+  const t=performance.now()-autoFlight.start;
+  const progress=t<900?.5*smooth(clamp(t/900)):t<1400?.5:.5+.5*smooth(clamp((t-1400)/800));
+  flightImage.style.top=mix(150,-50,progress)+'%';
+  flightOverlay.style.opacity=String(1-seg(t,2200,2500));
+  if(t>=2500)finishAutoFlight();
+ }
+ previousY=window.scrollY;
+}
+function ignoreFlightGesture(e){if(autoFlight&&e.cancelable)e.preventDefault();}
+window.addEventListener('touchmove',ignoreFlightGesture,{passive:false});
+window.addEventListener('wheel',ignoreFlightGesture,{passive:false});
+window.addEventListener('keydown',e=>{if(!autoFlight)return;if(e.key==='Escape'){finishAutoFlight();return;}if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key))e.preventDefault();});
+window.addEventListener('pagehide',finishAutoFlight);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)finishAutoFlight();});
+// V47: persistent page progress and a continuation cue at the final ship card.
+const progressRail=document.createElement('div');progressRail.className='page-progress-rail';progressRail.setAttribute('aria-hidden','true');const progressThumb=document.createElement('i');progressRail.append(progressThumb);document.body.append(progressRail);
+const continueCue=document.createElement('div');continueCue.className='ship-continue-cue';continueCue.setAttribute('aria-hidden','true');const cueText=document.createElement('span');const cueArrow=document.createElement('b');cueArrow.textContent='↓';continueCue.append(cueText,cueArrow);$('.sea-stage').append(continueCue);
+const cueLabels={en:'Continue scrolling · Meet our founder',es:'Sigue bajando · Conoce al fundador',ru:'Листайте дальше · Наш основатель',ar:'تابع التمرير · تعرّف على المؤسس'};
+function updatePageProgress(){const root=document.documentElement;const max=Math.max(1,root.scrollHeight-root.clientHeight);const fraction=clamp(window.scrollY/max);const thumb=Math.max(.07,Math.min(.35,root.clientHeight/Math.max(1,root.scrollHeight)));progressThumb.style.height=(thumb*100)+'%';progressThumb.style.top=(fraction*(1-thumb)*100)+'%';const r=flightSection.getBoundingClientRect();const raw=pin(flightSection);const visible=innerWidth<=700&&!reduced&&!autoFlight&&nav.hidden&&r.top<=0&&r.bottom>0&&raw>=.64&&raw<.98;continueCue.classList.toggle('visible',visible);cueText.textContent=cueLabels[root.lang]||cueLabels.en;}
+function frame(){autoFlightFrame();updatePageProgress();if($('#home').getBoundingClientRect().bottom>0)globe();$('.atmosphere').style.setProperty('--ink',pin($('.atmosphere')));journey();ocean();requestAnimationFrame(frame)}requestAnimationFrame(frame);
 
 
 // Content emphasis follows the visible reading area, not animation speed.
