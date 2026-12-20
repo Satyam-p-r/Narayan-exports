@@ -1,1 +1,1 @@
-document.addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;const field=document.querySelector('#enquiry [name="Product"]');if(!field)return;field.value=b.dataset.category;field.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('#contact').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});field.focus({preventScroll:true});});
+/* V48: category links handled by corporate.js. */

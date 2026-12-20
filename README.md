@@ -74,3 +74,58 @@ Mobile flight triggers once on crossing the final ship-card boundary, runs for 4
 
 ## V47
 Mobile automatic flight shortened to 2.5 seconds (900 ms entry, 500 ms hold, 800 ms exit, 300 ms fade). Persistent page scroll-position rail and localized final ship continuation cue added on homepage. No change to flight trigger or other pages. Browser/device testing pending.
+
+## V48 — Corporate services, inquiries and refreshed team (20 Dec 2026)
+
+- Preserves the V47 cinematic homepage, transport assets and scroll timing; only
+  the obsolete inline homepage form handler has been removed from `app.js`.
+- Top navigation now exposes Services and Inquiries on desktop and mobile.
+  The responsive menu, language selector, square crest and chatbot are retained.
+- Added `services.html`: static overview linking to sourcing, sourcing + shipping,
+  international freight, end-to-end imports and China admissions.
+- Added `admissions.html`: educational pathways, technology/research, application
+  guidance, and a link to the official Study in China portal. No claim of
+  guaranteed admission, grants, visas or institutional affiliations.
+- Added `inquiries.html`: the only webpage enquiry form, with trade vs. education
+  fields; industry/category/milestone buttons pass the relevant context via
+  encoded URL parameters. WhatsApp and email links prepare a message for the
+  visitor to send; no submission backend or message delivery confirmation.
+- Email: harryntc@icloud.com. WeChat ID: imhnv4000 (copy button).
+  WhatsApp: +86 132 4643 3786. Contact channels appear in all footers.
+- Founder: Dr. Harry Narayan, updated portrait. Added Salma Ait Benha to both
+  team listings: household goods, furniture, textiles, home décor and general
+  consumer products; excludes battery-related products and laboratory-testing
+  items. All displayed team portraits use small, consistent responsive thumbnails.
+- Testimonials: two **explicitly labelled illustrative sample quotes** with
+  generated fictional headshots; not actual reviews or customer endorsements.
+  Before production, replace both example quotes, buyer labels and two images
+  (assets/sample-review-1.webp and assets/sample-review-2.webp) with approved
+  authentic customer feedback and permitted photographs, and only then remove
+  the sample disclaimer. Update the matching four-language keys in i18n.js.
+- Replaced chatbot launcher artwork with the text "Ask me!!" (localized);
+  existing chat handoff flow retained, plus admissions guidance and link.
+- New pages have canonical URLs, independent titles/descriptions, Open Graph
+  and Organization/BreadcrumbList schema; sitemap updated to list all ten pages.
+  New navigation, team copy, sample testimonials, inquiry and admissions content
+  are translated into EN/RU/ES/AR. Older English-only copy in existing detail
+  pages is retained from V47.
+- The source ZIP is not a live deployment. Upload all files together to the
+  existing GitHub hosting repository, preserving the directory structure.
+
+### V48 verification
+- All JavaScript parsed with Node.js.
+- All ten HTML pages parsed; local file references, anchor targets, duplicate
+  IDs, and JSON-LD validated. Sitemap validated against page files.
+- Executed form logic in a controlled Node VM: category prefill, admission
+  conditional fields, whitespace rejection, encoded URLs/newlines/ampersands,
+  email handoff and service switching passed.
+- Browser launch was attempted, but the environment's Chromium launcher has
+  no browser binary. Actual rendering at 320/360/390/430 desktop/mobile,
+  scrolling, real external WhatsApp/email opening, and visual RTL remain to
+  be smoke-tested on a real browser before publishing.
+
+### Main V48 files
+`corporate.css` keeps changes outside the animation layers.
+`corporate.js` handles contextual inquiry navigation, adaptive form and contact
+copy actions. `lead.js` now directs milestones to the dedicated inquiry page
+instead of spawning an overlapping side-form.
