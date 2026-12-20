@@ -7,8 +7,8 @@ body>header a[aria-current=page]{color:#ffc17a}
 body>header .header-links a:hover,body>header .top-services:hover{color:#ffc17a}
 body>header .navright{gap:12px}
 body>header .top-services{display:none!important}
-body>header .inquiry-top{display:inline-flex!important;min-height:44px;background:#ffc17a;color:#151618;border:1px solid #ffc17a;padding:10px 18px;border-radius:4px;font-family:inherit;font-weight:700;font-size:13px;text-transform:none}
-body>header .inquiry-top:hover,body>header .inquiry-top[aria-current=page]{background:#fff1dc;color:#151618}
+body>header .inquiry-top{display:inline-flex!important;min-height:44px;background:transparent;color:inherit;border:0;padding:10px 8px;border-radius:0;font-family:inherit;font-weight:600;font-size:13px;text-transform:none}
+body>header .inquiry-top:hover,body>header .inquiry-top[aria-current=page]{background:transparent;color:#ffc17a}
 body>header #language{min-height:44px}
 body>header #menu{min-height:44px;min-width:44px}
 html[dir=rtl] body>header{direction:rtl}
@@ -116,3 +116,56 @@ footer .footer-links a{margin:0;font-size:14px}
  .form-actions button{width:100%}
 }
 @media(max-width:460px){.form-pair,.pathways{grid-template-columns:1fr}.inquiry-form,.inquiry-aside{padding:16px}.team-grid .profile-copy p{font-size:14px}.team-grid .team-card h3{font-size:21px}.compact-founder{grid-template-columns:1fr}.review-card{padding:18px}}
+
+/* V49: a direct Home link at compact widths; desktop retains its existing link. */
+body>header .top-home{display:none!important}
+body>header .top-home:hover{color:#ffc17a}
+@media(max-width:1050px){
+ body>header .top-home{display:inline-flex!important;font-weight:600;font-size:13px}
+ body>header .brand small{display:none}
+}
+@media(max-width:700px){
+ body>header .top-home{font-size:12px;padding-inline:3px}
+ body>header .navright{gap:5px}
+}
+@media(max-width:390px){
+ body>header{padding-inline:2vw;gap:4px}
+ body>header .brand img{width:32px!important;height:32px!important}
+ body>header .navright{gap:3px}
+ body>header .top-home,body>header .top-services{font-size:11px;padding-inline:2px}
+ body>header .inquiry-top{font-size:11px;padding-inline:5px}
+ body>header #language{max-width:52px;min-width:38px}
+}
+/* V49 testimonials: a stationary viewport avoids document jumps when slides rotate. */
+.testimonials .review-carousel{max-width:960px;margin-block:24px}
+.review-stage{display:grid;gap:12px}
+.review-carousel.is-ready .review-stage{grid-template-areas:"slide";gap:0}
+.review-carousel.is-ready .review-slide{grid-area:slide;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(7px);transition:opacity .42s ease,transform .42s ease,visibility .42s;align-self:stretch}
+.review-carousel.is-ready .review-slide.is-active{visibility:visible;opacity:1;transform:none;pointer-events:auto;z-index:1}
+.review-slide{min-width:0}
+.review-slide blockquote{overflow-wrap:anywhere;line-height:1.6}
+.review-slide blockquote[dir=rtl]{text-align:right}
+.review-slide blockquote[dir=ltr]{text-align:left}
+.review-slide .review-profile img{width:52px;height:52px;border:1px solid #d0ccc2}
+.review-slide .review-profile strong{font-size:13px;color:#666055;font-weight:600}
+.review-controls{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin-top:16px;flex-wrap:wrap}
+.review-controls[hidden]{display:none!important}
+.review-controls button{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #c2bdb1;background:#f8f7f4;color:#202426;border-radius:5px;padding:8px 14px;cursor:pointer;font:600 13px/1.2 Arial,sans-serif}
+.review-controls button:focus-visible{outline:2px solid #80501f;outline-offset:3px}
+.review-controls button:hover{border-color:#80501f}
+.review-next,.review-prev{min-width:44px}
+.review-dots{display:flex;gap:2px;align-items:center}
+.review-dots button{width:24px;min-width:24px;padding:0;border:0;background:transparent}
+.review-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:#acaaa2;display:block}
+.review-dots button[aria-current=true]::before{background:#80501f;width:17px;border-radius:8px}
+html[dir=rtl] .review-prev span,html[dir=rtl] .review-next span{transform:scaleX(-1)}
+.review-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:480px){.review-controls{gap:5px}.review-dots button{min-width:24px;width:24px}.review-controls .review-toggle{padding-inline:9px}.review-slide{padding:20px}.review-slide blockquote{font-size:16px;line-height:1.6}}
+@media(prefers-reduced-motion:reduce){.review-carousel.is-ready .review-slide{transition:none;transform:none}}
+.review-slide .review-profile .review-name{font-size:17px;color:#232526;font-weight:700}
+.review-slide .review-profile p{font-size:12px;color:#625e55;margin:4px 0 0;line-height:1.4}
+
+/* Instagram contact link: plain editorial footer treatment. */
+footer .footer-instagram{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:44px;margin:0 0 12px;color:inherit;font-size:14px}
+footer .footer-instagram b{font-weight:600;color:#ffc17a;overflow-wrap:anywhere}
+footer .footer-instagram:hover b{text-decoration:underline}

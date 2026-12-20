@@ -129,3 +129,78 @@ Mobile automatic flight shortened to 2.5 seconds (900 ms entry, 500 ms hold, 800
 `corporate.js` handles contextual inquiry navigation, adaptive form and contact
 copy actions. `lead.js` now directs milestones to the dedicated inquiry page
 instead of spawning an overlapping side-form.
+
+## V49 — Team, office and testimonial updates
+- Home is now shown directly in the compact header. Existing desktop Home remains.
+- Salma Ait Benha serves North Africa and the Middle East; product focus and
+  battery/laboratory-testing exclusion retained.
+- Zyan Ali: removed Mentor, added China admissions guidance.
+- About: removed Why Sanya and Hainan section. Company details, inquiry contact,
+  and footers show offices in Sanya and Yiwu, China. Homepage description says
+  based in China. Registered-entity structured postal data remains Sanya;
+  no Yiwu street address was provided.
+- Testimonials: five-item responsive carousel with autoplay (6.5–16 seconds
+  depending on quote length), manual navigation/dots and pause/play. Pauses
+  when out of view, hovered, focused, or the tab is hidden. Reduced-motion
+  settings default to paused. The three submitted quotations are lightly
+  corrected for brand spelling, with the 18% claim retained as submitted and
+  explicitly pending verification. Spanish and Arabic slides are illustrative
+  copy, not customer endorsements.
+- **Photo slots:** replace assets/testimonial-1.webp through
+  assets/testimonial-5.webp with approved customer portraits. Each currently
+  contains a neutral placeholder silhouette. Update the corresponding
+  review-name in index.html. Daniel R., Michael T., Alex M., Valeria M. and
+  Omar A. are illustrative placeholders, not verified clients. Replace the
+  sample quotations and verify all attribution (including the 18% performance
+  claim) before removing the draft status labels. Do not publish the
+  illustrative names or sample wording as actual testimonials.
+- Quote language stays fixed to the original English, Spanish or Arabic on
+  each slide, while the heading, controls and draft labels follow the
+  selected website language.
+- Updated i18n.js in the existing language dictionaries, with V49 keys for
+  carousel controls and office labels. Cinematic scene scripts and media
+  are otherwise unchanged.
+- Validation: all ten HTML pages parsed; local assets, link/anchor targets,
+  JSON-LD, required navigation, carousel slides and language tags checked.
+  All JavaScript syntax checks pass; carousel state transitions and language
+  controls were exercised in a mocked DOM. The local Chromium binary remains
+  unavailable, so real-browser rendering and touch interaction are not
+  visually verified.
+
+## V50 — Founder-supplied testimonials and stable translation keys
+
+- V50 replaces the V49 draft carousel entirely except for the original
+  “Our hands and eyes in China.” quotation, which remains unattributed because
+  the client name was not supplied. The six new testimonials and their country
+  information are supplied by the client; punctuation, capitalization and
+  obvious grammatical errors have been lightly corrected without changing the
+  intended meaning. No fabricated client names or previous illustrative
+  performance claims remain on the website.
+- The seven photo slots remain neutral, replaceable placeholders. Replace files
+  in the following order with authorized customer photographs:
+  1. assets/testimonial-1.webp — Dany Fernández (Argentina)
+  2. assets/testimonial-2.webp — Omar Al-Hassan (Saudi Arabia)
+  3. assets/testimonial-3.webp — Williamson (United Kingdom)
+  4. assets/testimonial-4.webp — Anna Sokolova (Russia)
+  5. assets/testimonial-5.webp — Afridi (Afghanistan)
+  6. assets/testimonial-6.webp — Shyam (India)
+  7. assets/testimonial-7.webp — original, unnamed testimonial
+- Admission engineering pathway is now Engineering & technology. AI and
+  robotics references were removed in all four language dictionaries,
+  on the admissions page and from its inquiry prefill URL.
+- Header Inquiries link uses plain text instead of the yellow box.
+- Added the supplied Instagram channel @harryntc.co to every footer and
+  Organization structured data.
+- `i18n.js` now contains one human-readable, indented dictionary for all four
+  languages. All formerly version-numbered keys are now version-independent
+  (for example, `team_salma_bio`, `team_zyan_role`, `inquiries`,
+  `review_previous`). Existing `text_` keys are retained because their numeric
+  suffixes identify text entries, not software versions. All HTML attributes
+  and JavaScript references have been migrated together.
+- Validation: JavaScript syntax, all local HTML paths and fragments, all 201
+  static translation keys in every language, dynamic key presence, seven
+  testimonial slides, carousel autoplay/navigation/pause/wrap and Arabic
+  controls, Instagram links and organization schema were checked. Local browser
+  rendering remains unverified due to the unavailable Chromium executable.
+- This ZIP is a source package, not a deployment. Upload the entire content
+  directory together to avoid stale translation keys.

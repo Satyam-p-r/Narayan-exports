@@ -6,7 +6,7 @@
   if(b){e.preventDefault();const text=b.dataset.category||(b.classList.contains('city-pill')?b.querySelector('strong').textContent+' — '+b.querySelector('[data-i18n]').textContent:b.textContent.trim());b.setAttribute('aria-pressed','true');openInquiry({service:'Sourcing',product:text});return}
   const copy=e.target.closest('[data-copy-wechat]');if(!copy)return;
   const status=copy.parentElement.querySelector('.copy-status');
-  if(navigator.clipboard?.writeText){navigator.clipboard.writeText('imhnv4000').then(()=>{status.textContent=t('v48_copied')}).catch(()=>{status.textContent='imhnv4000'})}else{status.textContent='imhnv4000'}
+  if(navigator.clipboard?.writeText){navigator.clipboard.writeText('imhnv4000').then(()=>{status.textContent=t('wechat_copied')}).catch(()=>{status.textContent='imhnv4000'})}else{status.textContent='imhnv4000'}
  });
  const form=document.querySelector('#enquiry');if(!form){if(location.hash==='#contact')location.replace('inquiries.html#contact');return;}
  const fields=form.elements;const query=new URLSearchParams(location.search);
@@ -16,7 +16,7 @@
   form.querySelector('.dynamic-study').hidden=!study;
   fields.Product.disabled=fields.Quantity.disabled=study;fields.Product.required=!study;
   fields.Program.disabled=fields['Study level'].disabled=!study;fields.Program.required=study;
-  const label=document.querySelector('#country-label');label.dataset.i18n=study?'v48_origin':'v48_country';label.dataset.original=translations.en[label.dataset.i18n];label.textContent=t(label.dataset.i18n);
+  const label=document.querySelector('#country-label');label.dataset.i18n=study?'inquiry_residence_country':'inquiry_destination_country';label.dataset.original=translations.en[label.dataset.i18n];label.textContent=t(label.dataset.i18n);
  }
  mode();
  const product=query.get('product');if(product)(fields.Service.value==='Admission in China'?fields.Program:fields.Product).value=product.slice(0,300);
